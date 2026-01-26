@@ -1,0 +1,43 @@
+from tkinter import *
+import os
+from gtts import gTTS
+root = Tk()
+root.title("Soundboard")
+root.geometry("300x300")
+
+def yes():
+    audio = gTTS(text="yes",lang="en",slow = False)
+    audio.save("yes.wav")
+    os.system("yes.wav")
+
+def no():
+    audio = gTTS(text="no",lang="en",slow = False)
+    audio.save("no.wav")
+    os.system("no.wav")
+
+def hello():
+    audio = gTTS(text="hello",lang="en",slow = False)
+    audio.save("hello.wav")
+    os.system("hello.wav")
+
+def bye():
+    audio = gTTS(text="bye",lang="en",slow = False)
+    audio.save("bye.wav")
+    os.system("bye.wav")
+
+
+
+btn = Button(root,text = "YES",command = yes,width = 15, height = 7)
+btn.place(x=10,y=10)
+
+btn2 = Button(root,text = "NO",command = no,width = 15, height = 7)
+btn2.place(x=150,y=10)
+
+btn3 = Button(root,text = "HELLO",command = hello,width = 15, height = 7)
+btn3.place(x=10,y=150)
+
+btn4 = Button(root,text = "BYE",command = bye,width = 15, height = 7)
+btn4.place(x=150,y=150)
+
+
+root.mainloop()
